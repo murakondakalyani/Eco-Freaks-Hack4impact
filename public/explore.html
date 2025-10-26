@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Explore — EcoConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Explore Page Enhancements ---------- */
+
+    body.explore-bg {
+      background: linear-gradient(135deg, #dff4e6 0%, #f6fbf7 100%);
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .top-right {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    .link {
+      display: inline-block;
+      margin-left: 10px;
+      background: #2b9348;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(43,147,72,0.3);
+    }
+
+    .link:hover {
+      background: #1b783c;
+      transform: scale(1.05);
+    }
+
+    .explore-hero {
+      text-align: center;
+      padding-top: 100px;
+      padding-bottom: 50px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .explore-hero h1 {
+      font-size: 2.5rem;
+      color: #1b4332;
+    }
+
+    .eco {
+      color: #2b9348;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: #555;
+      margin-top: 10px;
+      font-size: 1.2rem;
+    }
+
+    .explore-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 20px;
+    }
+
+    .explore-card {
+      width: 280px;
+      background: #fff;
+      border-radius: 20px;
+      text-align: center;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .explore-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .card-icon {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+    }
+
+    .explore-footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #333;
+      font-style: italic;
+      padding-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #2b9348;
+      color: white;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 20px rgba(43,147,72,0.4);
+      transition: all 0.3s ease;
+      animation: fadeIn 2.2s ease-in-out;
+    }
+
+    .floating-icon {
+      position: absolute;
+      top: -50px;
+      font-size: 1.8rem;
+      opacity: 0.3;
+      animation: floatAnim linear infinite;
+    }
+
+    .container h2 {
+  color: #2b9348;
+  text-align: center;
+}
+
+.container ul {
+  margin-left: 20px;
+  line-height: 1.6;
+}
+
+#sdg4-info {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px 30px;
+  margin: 30px auto;
+  max-width: 900px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  color: #1b4332;
+}
+
+#sdg4-info h2 {
+  text-align: center;
+  color: #2b9348;
+  margin-bottom: 15px;
+}
+
+#sdg4-info p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+#sdg4-info ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+#sdg4-info ul li {
+  margin-bottom: 8px;
+}
+
+
+    @keyframes floatAnim {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="explore-bg">
+
+  <!-- Top Navigation -->
+  <div class="top-right">
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="login.html">Join us</a></a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="explore-hero">
+    <h1>Welcome, <span id="userName">Eco Warrior</span> 🌿</h1>
+    <p class="subtitle">Be the voice for change — report, resolve, and rebuild sustainably</p>
+  </section>
+
+  <div class="container glass-card" id="sdg4-info">
+  <h2>🌟 Quality Education (SDG 4)</h2>
+  <p>
+    Quality education ensures inclusive and equitable learning opportunities for all, 
+    empowering individuals and communities to reach their full potential. 
+    Education builds the foundation for sustainable development, fosters innovation, 
+    and reduces inequalities in society.
+  </p>
+  <ul>
+    <li>Access to digital learning platforms for remote areas</li>
+    <li>Teacher training and capacity building</li>
+    <li>Scholarships and support for underprivileged students</li>
+    <li>Promoting lifelong learning opportunities</li>
+  </ul>
+</div>
+
+
+  <!-- Explore Cards -->
+  <section class="explore-cards">
+    <div class="card explore-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3448/3448623.png" alt="Complaint Icon" class="card-icon">
+      <h3>Report an Issue</h3>
+      <p>Raise your voice! Share issues affecting your community aligned with UN SDGs.</p>
+      <a class="btn" href="complaint.html">Go to Complaint Page</a>
+    </div>
+
+    <div class="card explore-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/4315/4315609.png" alt="Solution Icon" class="card-icon">
+      <h3>Find & Share Solutions</h3>
+      <p>Join hands with others to build solutions and drive positive local impact.</p>
+      <a class="btn" href="solution.html">Go to Solution Page</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="explore-footer">
+    <p>"Small acts, when multiplied by millions of people, can transform the world."</p>
+  </footer>
+
+  <script>
+  const form = document.querySelector('form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = {
+      email: formData.get('email'),
+      password: formData.get('password')
+    };
+
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+
+    if(res.ok){
+      localStorage.setItem('token', result.token);
+      localStorage.setItem('name', result.name);
+      window.location.href = '/explore.html';
+    } else {
+      alert(result.message);
+    }
+  });
+</script>
+
+  <!-- Scripts -->
+  <script>
+    // --- Floating background icons ---
+    const emojis = ['🌱','🌎','💧','⚡','🌿','♻️'];
+    const bg = document.body;
+    for(let i=0;i<20;i++){
+      const e = document.createElement('span');
+      e.className = 'floating-icon';
+      e.style.left = Math.random()*100+'vw';
+      e.style.animationDuration = 5+Math.random()*10+'s';
+      e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      bg.appendChild(e);
+    }
+
+    // --- Display logged-in user name ---
+    const name = localStorage.getItem("name");
+    if (name) {
+      document.getElementById("userName").textContent = name;
+      // Hide login/signup links if logged in
+      document.getElementById("authLinks").innerHTML = '<a class="link" href="#" id="logoutLink">Logout</a>';
+      document.getElementById("logoutLink").addEventListener("click", () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("name");
+        window.location.href = "login.html";
+      });
+    } else {
+      // Redirect to login if not logged in
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

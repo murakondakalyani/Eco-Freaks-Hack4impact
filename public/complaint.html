@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Report an Issue — EcoConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<style>
+  body.page-bg {
+  background: linear-gradient(135deg, #eafaf1, #dff4e6);
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  padding-top: 80px;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #1b4332;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #444;
+}
+
+form label {
+  display: block;
+  margin: 10px 0;
+}
+
+input, textarea, select {
+  width: 100%;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+.btn, button[type="submit"] {
+  background: #2b9348;           /* Eco green color */
+  color: #fff;                   /* White text */
+  border: none;                  /* Remove default borders */
+  padding: 12px 24px;            /* Comfortable padding */
+  border-radius: 12px;           /* Rounded corners */
+  font-size: 1rem;               /* Clear readable font */
+  font-weight: 600;              /* Bold text */
+  cursor: pointer;               /* Pointer on hover */
+  transition: all 0.3s ease;     /* Smooth hover effect */
+  display: inline-block;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(43,147,72,0.3); /* Soft shadow */
+}
+
+.btn:hover, button[type="submit"]:hover {
+  background: #1b783c;           /* Darker green on hover */
+  transform: translateY(-2px);   /* Subtle lift effect */
+  box-shadow: 0 6px 16px rgba(43,147,72,0.4);
+}
+
+.btn:focus, button[type="submit"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(43,147,72,0.5); /* Focus ring for accessibility */
+}
+
+.top-right {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+}
+
+.top-right .link {
+  display: inline-block;
+  background: #2b9348;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(43,147,72,0.3);
+}
+
+.top-right .link:hover {
+  background: #1b783c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(43,147,72,0.4);
+}
+
+
+.back-btn {
+  position: absolute;
+  bottom: 20px; /* adjust as needed */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2b9348;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  box-shadow: 0 0 10px rgba(43,147,72,0.3);
+}
+
+.back-btn:hover {
+  background: #1b783c;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+
+.btn {
+  background: #2b9348;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1b783c;
+}
+
+</style>
+<body class="page-bg">
+  <div class="top-center">
+    <a class="back-btn" href="index.html">Home</a> <a class="back-btn" href="explore.html">Explore</a>
+  </div>
+
+  <section class="container fade-in">
+    <h2>🌍 Report an Issue</h2>
+    <p class="subtitle">Spot a problem related to sustainability? Share it here and help make an impact!</p>
+
+    <form id="complaintForm">
+  <label>Choose SDG:
+    <select name="sdg" required>
+      <option value="">Select SDG</option>
+      
+      <option>No Poverty (SDG1)</option>
+      <option>Zero Hnger (SDG2)</option>
+      <option>Good health and well being (SDG3)</option>
+      <option>Quality Educatiob (SDG4)</option>
+      <option>Gender equality (SDG5)</option>
+      <option>Clean Water (SDG6)</option> 
+      <option>Affordable and clean energy (SDG7)</option>
+      <option>Decent work and economic growth (SDG8)</option>
+      <option>Industry, innovation, infrastructure (SDG9)</option>
+      <option>Reduce inqualities (SDG10)</option>
+      <option>Sustainable cities and communities (SDG11)</option>
+      <option>Responsible comsuption and production(SDG12)</option>
+      <option>Climate action (SDG13)</option>
+      <option>Life before water(SDG14)</option>
+      <option>Life on land(SDG15)</option>
+      <option>Peace, Justice and strong instituions(SDG16)</option>
+      <option>Partnership for the goals(SDG17)</option>
+    </select>
+  </label>
+  <label>Title:<input name="title" required placeholder="E.g., Waste Dumping"></label>
+  <label>Description:<textarea name="description" required></textarea></label>
+  <label>Location:<input name="location" id="location"></label>
+  
+  <button type="submit">Submit Report</button>
+  <a href="explore.html" class="back-btn">← Back</a>
+
+</form>
+
+<script>
+const form = document.getElementById('complaintForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = {
+    userId: localStorage.getItem('userId'), // store userId after login
+    sdg: form.sdg.value,
+    title: form.title.value,
+    description: form.description.value,
+    lat: form.lat.value,
+    lng: form.lng.value
+  };
+  const res = await fetch('/api/complaint/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  alert(result.message);
+  form.reset();
+});
+</script>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>EcoConnect — Welcome</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<style>
+  /* --------- WELCOME PAGE STYLING --------- */
+body.welcome-bg {
+  background: linear-gradient(135deg, #dff4e6, #b7e4c7);
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+/* Top-right corner buttons */
+.top-right {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.auth-btn {
+  background: #2b9348;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.auth-btn:hover {
+  background: #1b783c;
+  transform: translateY(-2px);
+}
+
+/* Center Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.animate-title {
+  font-size: 3.5rem;
+  color: #1b4332;
+  font-weight: 700;
+  animation: popIn 1.5s ease-in-out;
+}
+
+.tagline {
+  font-size: 1.3rem;
+  margin-top: 10px;
+  color: #2b9348;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Explore Button */
+.explore-btn {
+  display: inline-block;
+  margin-top: 30px;
+  background: #2b9348;
+  color: white;
+  padding: 14px 34px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 20px rgba(43,147,72,0.4);
+  transition: all 0.3s ease;
+  animation: fadeIn 2.2s ease-in-out;
+}
+
+.explore-btn:hover {
+  background: #1b783c;
+  box-shadow: 0 0 25px rgba(43,147,72,0.6);
+  transform: scale(1.05);
+}
+
+/* Floating emoji animation */
+.floating-bg .floating-icon {
+  position: absolute;
+  top: -50px;
+  font-size: 1.8rem;
+  opacity: 0.3;
+  animation: floatAnim linear infinite;
+  z-index: 0;
+}
+.about-btn {
+  position: absolute;       /* or fixed if you want it always visible */
+  top: 20px;                /* distance from top */
+  right: 20px;              /* distance from right */
+  display: inline-block;
+  background: #2b9348;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 15px rgba(43,147,72,0.4);
+  transition: all 0.3s ease;
+  z-index: 1000;           /* ensure it's on top of other elements */
+}
+
+.about-btn:hover {
+  background: #1b783c;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(43,147,72,0.6);
+}
+
+
+@keyframes floatAnim {
+  0% { transform: translateY(0); opacity: 0.4; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+<body class="welcome-bg">
+
+  <!-- Top-right buttons -->
+ 
+  
+  <nav>
+ 
+  <a href="about.html" class="about-btn">About Us</a>
+  <a href="login.html" class="about-btn">Join us</a>
+
+
+  </nav>
+  
+
+
+  <!-- Main Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <h1 class="animate-title">Eco-Freaks</h1>
+      <p class="tagline">Empowering communities for a sustainable future 🌍</p>
+      <a class="explore-btn" href="explore.html">Explore</a>
+    </div>
+  </div>
+
+  <div class="floating-bg"></div>
+
+  <script>
+    // Floating background emojis
+    const emojis = ['🌿','🌱','🌎','💧','♻️','☀️'];
+    const container = document.querySelector('.floating-bg');
+    for(let i=0; i<25; i++){
+      const span = document.createElement('span');
+      span.className = 'floating-icon';
+      span.style.left = Math.random()*100+'vw';
+      span.style.animationDuration = 5 + Math.random()*10 + 's';
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      container.appendChild(span);
+    }
+  </script>
+
+</body>
+</html>

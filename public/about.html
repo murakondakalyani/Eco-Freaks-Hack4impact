@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>About Us — EcoConnect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<style>
+body.about-bg {
+  background: linear-gradient(135deg, #dff4e6 0%, #f6fbf7 100%);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  padding: 80px 20px 30px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  color: #1b4332;
+}
+
+.header .eco {
+  color: #2b9348;
+  font-weight: 700;
+}
+
+.header p {
+  color: #555;
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+.section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 40px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  width: 300px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #1b4332;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #555;
+  font-size: 1rem;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #333;
+  padding-bottom: 30px;
+  font-style: italic;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #2b9348;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 15px rgba(43,147,72,0.4);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: #1b783c;
+}
+
+.floating-icon {
+  position: absolute;
+  top: -50px;
+  font-size: 1.8rem;
+  opacity: 0.3;
+  animation: floatAnim linear infinite;
+}
+
+@keyframes floatAnim {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<body class="about-bg">
+
+  <div class="header">
+    <h1>About <span class="eco">EcoConnect</span></h1>
+    <p>Empowering communities to create sustainable change for a greener future</p>
+  </div>
+
+  <section class="section">
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Mission Icon">
+      <h3>Our Mission</h3>
+      <p>To connect people, ideas, and resources to solve environmental challenges locally and globally.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2910/2910767.png" alt="Vision Icon">
+      <h3>Our Vision</h3>
+      <p>A sustainable world where every individual takes action to protect our planet and communities thrive.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Values Icon">
+      <h3>Our Values</h3>
+      <p>Community, Responsibility, Innovation, Transparency, and Collaboration guide everything we do.</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>"Small acts, when multiplied by millions of people, can transform the world."</p>
+    <a class="btn" href="explore.html">Go to Explore</a>
+  </div>
+
+  <script>
+    // Floating icons animation
+    const emojis = ['🌱','🌎','💧','⚡','🌿','♻️'];
+    const bg = document.body;
+    for(let i=0;i<20;i++){
+      const e = document.createElement('span');
+      e.className = 'floating-icon';
+      e.style.left = Math.random()*100+'vw';
+      e.style.animationDuration = 5+Math.random()*10+'s';
+      e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      bg.appendChild(e);
+    }
+  </script>
+
+</body>
+</html>

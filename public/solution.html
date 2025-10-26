@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Solutions Hub — EcoConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<style>
+  body.page-bg {
+  background: linear-gradient(135deg, #f6fbf7, #eafaf1);
+  font-family: 'Poppins', sans-serif;
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: rgba(255,255,255,0.8);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #2b9348;
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+textarea, input, select {
+  width: 100%;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+.link{
+   display: inline-block;
+  margin-top: 30px;
+  background: #2b9348;
+  color: white;
+  padding: 14px 34px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 20px rgba(43,147,72,0.4);
+  transition: all 0.3s ease;
+  animation: fadeIn 2.2s ease-in-out;
+  
+}
+
+.btn {
+  background: #2b9348;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1b783c;
+}
+
+.top-right {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 15px; /* space between buttons */
+  z-index: 1000;
+}
+
+.top-right .link {
+  display: inline-block;
+  background: #2b9348;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(43,147,72,0.3);
+  transition: all 0.3s ease;
+}
+
+.top-right .link:hover {
+  background: #1b783c;
+  transform: translateY(-2px);
+}
+.back-btn {
+  position: absolute;
+  bottom: 20px; /* adjust as needed */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2b9348;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  box-shadow: 0 0 10px rgba(43,147,72,0.3);
+}
+
+.back-btn:hover {
+  background: #1b783c;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+
+#aiResult {
+  white-space: pre-wrap;
+  background: #f0f9f4;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+</style>
+<body class="page-bg">
+  
+  <section class="container fade-in">
+    <h2>💡 Solutions Hub</h2>
+    <p class="subtitle">Discover and share innovative ways to address local sustainability challenges.</p>
+
+    <form id="solutionForm">
+  <label>Choose Complaint:
+    <select id="complaintSelect" required></select>
+  </label>
+  <label>Solution:<textarea name="solutionText" required></textarea></label>
+  <button type="submit">Submit Solution</button>
+</form>
+
+
+
+
+    <h3>🤖 AI Suggestions</h3>
+<div class="glass-card">
+  <textarea id="prompt" placeholder="Describe your local problem here..."></textarea>
+  <button class="btn" id="askAI">Ask AI for Ideas</button>
+  <pre id="aiResult"></pre>
+  <a href="explore.html" class="back-btn">← Back</a>
+  <button class="btn" id="showSolutionsBtn">Show Solutions</button> <!-- Added here -->
+</div>
+
+<div class="container" id="sdgContainer" style="display:none;">
+  <!-- SDG Cards will be inserted here by JS -->
+</div>
+</section>
+<script>
+  const sdgs = [
+    { name: "No Poverty (SDG1)", solutions: [
+      "Microfinance programs for low-income families",
+      "Job training & skill development initiatives",
+      "Community savings groups"
+    ]},
+    { name: "Zero Hunger (SDG2)", solutions: [
+      "Urban gardens & community farming",
+      "Food banks & redistribution programs",
+      "Sustainable agriculture techniques"
+    ]},
+    { name: "Quality Education (SDG4)", solutions: [
+      "E-learning platforms for rural students",
+      "Scholarships for underprivileged youth",
+      "Teacher training & digital classrooms"
+    ]},
+    { name: "Clean Water and Sanitation (SDG6)", solutions: [
+      "Rainwater harvesting systems",
+      "Community water purification projects",
+      "Sanitation awareness campaigns"
+    ]},
+    { name: "Affordable and Clean Energy (SDG7)", solutions: [
+      "Solar panel initiatives",
+      "Microgrids in remote areas",
+      "Energy-efficient appliances"
+    ]},
+    { name: "Decent Work & Economic Growth (SDG8)", solutions: [
+      "Entrepreneurship programs",
+      "Fair trade initiatives",
+      "Local job creation projects"
+    ]},
+    { name: "Industry, Innovation & Infrastructure (SDG9)", solutions: [
+      "Support for green tech startups",
+      "Smart infrastructure for cities",
+      "Innovation hubs for youth"
+    ]},
+    { name: "Reduced Inequalities (SDG10)", solutions: [
+      "Inclusive policies & advocacy",
+      "Accessibility programs",
+      "Equal opportunity training"
+    ]},
+    { name: "Sustainable Cities & Communities (SDG11)", solutions: [
+      "Eco-friendly public transport",
+      "Urban green spaces",
+      "Waste management innovations"
+    ]},
+    { name: "Responsible Consumption & Production (SDG12)", solutions: [
+      "Recycling & upcycling programs",
+      "Consumer awareness campaigns",
+      "Eco-friendly packaging solutions"
+    ]},
+    { name: "Climate Action (SDG13)", solutions: [
+      "Tree plantation drives",
+      "Renewable energy adoption",
+      "Community climate workshops"
+    ]},
+    { name: "Life Below Water (SDG14)", solutions: [
+      "Beach & river cleanup drives",
+      "Marine conservation programs",
+      "Sustainable fishing practices"
+    ]},
+    { name: "Life on Land (SDG15)", solutions: [
+      "Forest restoration projects",
+      "Wildlife protection campaigns",
+      "Sustainable agriculture"
+    ]},
+    { name: "Peace, Justice & Strong Institutions (SDG16)", solutions: [
+      "Community mediation programs",
+      "Transparency & anti-corruption initiatives",
+      "Human rights awareness campaigns"
+    ]},
+    { name: "Partnerships for the Goals (SDG17)", solutions: [
+      "Collaborative projects with NGOs",
+      "Public-private partnerships",
+      "Global knowledge sharing platforms"
+    ]}
+  ];
+
+ const container = document.getElementById('sdgContainer');
+const showBtn = document.getElementById('showSolutionsBtn');
+
+showBtn.addEventListener('click', () => {
+  container.style.display = 'block'; // show the container
+  container.innerHTML = ''; // clear existing if any
+
+  sdgs.forEach((sdg, index) => {
+    const card = document.createElement('div');
+    card.className = 'sdg-card';
+    card.innerHTML = `
+      <h3>${sdg.name}</h3>
+      <ul id="solutions-${index}"></ul>
+    `;
+    container.appendChild(card);
+
+    const ul = card.querySelector('ul');
+    sdg.solutions.forEach(sol => {
+      const li = document.createElement('li');
+      li.textContent = sol;
+      ul.appendChild(li);
+    });
+  });
+
+  
+
+  showBtn.style.display = 'none'; // hide the button after clicking
+});
+
+</script>
+
+  <script>
+async function loadComplaints(){
+  const res = await fetch('/api/complaint/all');
+  const complaints = await res.json();
+  const select = document.getElementById('complaintSelect');
+  complaints.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c._id;
+    opt.textContent = `${c.sdg} - ${c.title}`;
+    select.appendChild(opt);
+  });
+}
+loadComplaints();
+
+const form = document.getElementById('solutionForm');
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const data = {
+    userId: localStorage.getItem('userId'),
+    complaintId: form.complaintSelect.value,
+    solutionText: form.solutionText.value
+  };
+  const res = await fetch('/api/solution/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  alert(result.message);
+  form.reset();
+});
+</script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

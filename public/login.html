@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>EcoConnect — Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .login-container {
+      background: #ffffffee;
+      padding: 40px 60px;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(34,139,34,0.2);
+      width: 380px;
+      text-align: center;
+      position: relative;
+    }
+
+    .login-container h2 {
+      color: #1b4332;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .login-container p {
+      color: #2b9348;
+      margin-bottom: 30px;
+    }
+
+    .input-box {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-box label {
+      font-weight: 600;
+      color: #1b4332;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #b7e4c7;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-box input:focus {
+      border-color: #2b9348;
+      box-shadow: 0 0 8px rgba(43,147,72,0.3);
+    }
+
+    .login-btn {
+      background: #2b9348;
+      color: white;
+      padding: 12px 40px;
+      border-radius: 25px;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .login-btn:hover {
+      background: #1b783c;
+      transform: scale(1.03);
+    }
+
+    .signup-link {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .signup-link a {
+      color: #2b9348;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    .leaf {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.2;
+      animation: floatAnim linear infinite;
+    }
+
+    .back-btn {
+  position: absolute;
+  bottom: 20px; /* adjust as needed */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2b9348;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  box-shadow: 0 0 10px rgba(43,147,72,0.3);
+}
+
+.back-btn:hover {
+  background: #1b783c;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+
+    @keyframes floatAnim {
+      from { transform: translateY(0); opacity: 0.4; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Welcome Back 🌿</h2>
+    <p>Log in to continue your Eco journey</p>
+
+  <form id="loginForm">
+  <div class="input-box">
+    <label>Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+  </div>
+  <div class="input-box">
+    <label>Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+  </div>
+  <button class="login-btn" type="submit">Login</button>
+  <p class="signup-link">
+  Don't have an account? <a href="/signup.html">Sign Up</a>
+</p>
+<a href="index.html" class="back-btn">← Back</a>
+
+</form>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('loginForm');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // prevent default form submission
+
+    const email = form.email.value;
+    const password = form.password.value;
+
+    try {
+      const res = await fetch('http://localhost:5000/api/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email, password })
+});
+
+
+
+      const data = await res.json();
+
+      if(res.ok){
+        localStorage.setItem('name', data.name);
+        window.location.href = '/explore.html';
+      } else {
+        alert(data.message);
+      }
+    } catch (err) {
+      alert('Server error: ' + err.message);
+    }
+  });
+});
+</script>
+
+
+
+  <script>
+  const leaves = ['🌿','🍃','🌸','🌻'];
+  for (let i = 0; i < 20; i++) {
+    const span = document.createElement('span');
+    span.classList.add('leaf'); // match CSS class
+    span.style.left = Math.random() * 100 + 'vw';
+    span.style.bottom = '-50px';
+    span.style.animationDuration = 5 + Math.random() * 8 + 's';
+    span.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+    document.body.appendChild(span);
+  }
+</script>
+
+
+</body>
+</html>
